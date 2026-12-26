@@ -1632,5 +1632,56 @@
       setInterval(updateClock, 1000);
     })();
   </script>
+<script>
+  async function loadPersonalBridge() {
+    let url = localStorage.getItem("morningBriefBridgeUrl");
+    if (!url) {
+      url = prompt("Paste your Google Apps Script Web App URL (saved locally in this browser only):");
+      if (url && url.startsWith("https://script.google.com/")) {
+        localStorage.setItem("morningBriefBridgeUrl", url.trim());
+      } else {
+        return;
+      }
+    }
+
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+
+      // Auto-populate Inbox card if it exists
+      const inboxList = document.querySelector("#inbox-list, [data-inbox]");
+      if (inboxList && Array.isArray(data.inbox) && data.inbox.length) {
+        inboxList.innerHTML = data.inbox
+          .map(
+            (m) => `
+            <div style="padding:8px 0;border-bottom:1px solid rgba(128,128,128,0.2);">
+              <div style="font-weight:600;">${m.subject || "(No subject)"}</div>
+              <div style="font-size:12px;opacity:0.75;">${m.from || "Unknown sender"}</div>
+            </div>`
+          )
+          .join("");
+      }
+
+      // Auto-populate Game Plan / Tasks card if it exists
+      const taskList = document.querySelector("#task-list, #game-plan-list, [data-tasks]");
+      if (taskList && Array.isArray(data.tasks) && data.tasks.length) {
+        taskList.innerHTML = data.tasks
+          .map(
+            (t) => `
+            <label style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(128,128,128,0.15);">
+              <input type="checkbox" />
+              <span>${t.title}</span>
+              ${t.list ? `<span style="margin-left:auto;font-size:11px;opacity:0.6;">${t.list}</span>` : ""}
+            </label>`
+          )
+          .join("");
+      }
+    } catch (err) {
+      console.error("Could not load Google Apps Script data:", err);
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", loadPersonalBridge);
+</script>
 </body>
 </html>
