@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-26T09:40:59.612139+00:00",
+  "updatedAt": "2026-12-26T09:49:53.902205+00:00",
   "weather": {
     "niseko": {
       "tempF": 11,
       "feelsLikeF": 3,
-      "windMph": 4,
+      "windMph": 3,
       "code": 71
     },
     "annArbor": {
       "tempF": 32,
       "feelsLikeF": 22,
-      "windMph": 11,
+      "windMph": 10,
       "code": 0
     },
     "nyc": {
