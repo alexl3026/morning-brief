@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORNING BRIEF — Sat, Dec 26, 2026</title>
+
+  <!-- Google Fonts: Newsreader, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       THEME TOKENS
+       Default: "Morning Paper" | Secondary: "Night Desk"
+    ===================================================================== */
+    :root,
+    [data-theme="paper"] {
+      --bg: #F5F2EB;
+      --surface: #FFFDF9;
+      --surface-alt: #F8F5EE;
+      --surface-muted: #ECE7DC;
+      --border: #E4DFD3;
+      --border-strong: #D0C8B8;
+      --ink: #1A1917;
+      --ink-secondary: #666259;
+      --ink-muted: #8A8478;
+      --urgent: #C2410C;
+      --urgent-soft: rgba(194, 65, 12, 0.10);
+      --navy: #1D4ED8;
+      --navy-soft: rgba(29, 78, 216, 0.09);
+      --green: #15803D;
+      --green-soft: rgba(21, 128, 61, 0.10);
+      --teal: #0F766E;
+      --teal-soft: rgba(15, 118, 110, 0.10);
+      --amber: #B45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --shadow-card: 0 1px 2px rgba(26, 25, 23, 0.03), 0 4px 14px rgba(26, 25, 23, 0.025);
+      --shadow-hover: 0 8px 24px rgba(26, 25, 23, 0.06);
+      --active-pill-bg: #1A1917;
+      --active-pill-ink: #F5F2EB;
+    }
+
+    [data-theme="night"] {
+      --bg: #121316;
+      --surface: #1A1C21;
+      --surface-alt: #21242B;
+      --surface-muted: #272B33;
+      --border: #2B2E36;
+      --border-strong: #3C414D;
+      --ink: #F3F2EE;
+      --ink-secondary: #9B9993;
+      --ink-muted: #767470;
+      --urgent: #FB923C;
+      --urgent-soft: rgba(251, 146, 60, 0.14);
+      --navy: #60A5FA;
+      --navy-soft: rgba(96, 165, 250, 0.14);
+      --green: #4ADE80;
+      --green-soft: rgba(74, 222, 128, 0.13);
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.22);
+      --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --active-pill-bg: #F3F2EE;
+      --active-pill-ink: #121316;
+    }
+
+    /* =====================================================================
+       BASE STYLES & TYPOGRAPHY
+    ===================================================================== */
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.24s ease, color 0.24s ease;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .font-mono-meta {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.24s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .subcard {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Tags & Keycaps */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.48rem;
+      border-radius: 5px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      min-width: 1.15rem;
+      height: 1.15rem;
+      padding: 0 0.28rem;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+    }
+
+    /* Interactive Pills / Tabs */
+    .seg-btn {
+      cursor: pointer;
+      transition: all 0.16s ease;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+      background: var(--surface-muted);
+    }
+
+    .seg-btn.active {
+      background: var(--active-pill-bg);
+      color: var(--active-pill-ink);
+      border-color: var(--active-pill-bg);
+    }
+
+    /* Fade/slide animation for tab switches */
+    @keyframes tabEnter {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-enter {
+      animation: tabEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Email row states */
+    .inbox-row {
+      transition: opacity 0.22s ease, background-color 0.18s ease;
+    }
+    .inbox-row:hover {
+      background: var(--surface-alt);
+    }
+    .inbox-row.done {
+      opacity: 0.48;
+    }
+    .inbox-row.done .inbox-subject {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(14px) scale(0.985);
+      opacity: 0;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Toast */
+    #toast {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbars */
+    .thin-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- =====================================================================
+       MAIN CONTAINER
+  ===================================================================== -->
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 sm:py-5">
+
+    <!-- ===================================================================
+         TOP HEADER BAR
+    =================================================================== -->
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 pb-4 mb-5 border-b" style="border-color: var(--border);">
+
+      <!-- Left: Masthead + Edition Stamp -->
+      <div class="flex flex-col">
+        <div class="flex items-center gap-2.5">
+          <h1 class="font-serif-editorial text-3xl sm:text-4xl font-semibold tracking-[-0.02em] leading-none">
+            MORNING BRIEF
+          </h1>
+          <span id="editionModeBadge" class="tag" style="background: var(--surface-muted); color: var(--ink-secondary);">
+            EDITION 01
+          </span>
+        </div>
+        <p class="font-mono-meta text-[11px] mt-1" style="color: var(--ink-muted);">
+          Sat, Dec 26, 2026 · Edition 01
+        </p>
+      </div>
+
+      <!-- Center: Live Ticking Clock + City Switcher Pills -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="subcard px-3 py-1.5 flex items-center gap-2.5">
+          <span id="liveClock" class="font-mono-meta text-base font-semibold tabular-nums leading-none">17:28:00</span>
+          <span id="liveTzLabel" class="font-mono-meta text-[10px] font-semibold px-1.5 py-0.5 rounded" style="background: var(--navy-soft); color: var(--navy);">JST</span>
+        </div>
+
+        <div class="flex items-center gap-1 p-1 rounded-full border" style="background: var(--surface-alt); border-color: var(--border);" role="tablist" aria-label="City Switcher">
+          <button class="seg-btn active flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" data-city="niseko">
+            <span>Niseko (JST)</span>
+            <span class="font-mono-meta text-[9px] opacity-60 hidden sm:inline">1</span>
+          </button>
+          <button class="seg-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" data-city="ann_arbor">
+            <span>Ann Arbor (EST)</span>
+            <span class="font-mono-meta text-[9px] opacity-60 hidden sm:inline">2</span>
+          </button>
+          <button class="seg-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" data-city="nyc">
+            <span>NYC (EST)</span>
+            <span class="font-mono-meta text-[9px] opacity-60 hidden sm:inline">3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Sync/JSON + Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <button
+          id="openSyncBtn"
+          class="subcard px-3 py-2 flex items-center gap-1.5 text-xs font-semibold cursor-pointer hover:opacity-85 transition"
+          title="Open Sync / JSON modal (Shortcut: C)"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Sync / JSON</span>
+          <span class="kbd hidden sm:inline-flex">C</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          class="px-3 py-2 rounded-[10px] flex items-center gap-1.5 text-xs font-semibold cursor-pointer transition hover:opacity-90"
+          style="background: var(--active-pill-bg); color: var(--active-pill-ink);"
+          title="Toggle Paper / Night theme (Shortcut: T)"
+        >
+          <span id="themeIcon" class="leading-none">☾</span>
+          <span id="themeLabel">Paper</span>
+          <span class="font-mono-meta text-[10px] px-1 py-0.5 rounded opacity-70 hidden sm:inline" style="background: rgba(128,128,128,0.22);">T</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         ROW 1: 3-COLUMN BENTO GRID (Weather | Game Plan | Inbox)
+    =================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
+
+      <!-- 1. WEATHER CARD -->
+      <article class="card p-4 sm:p-5 lg:col-span-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <p class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">Weather Desk</p>
+              <h2 id="weatherCity" class="font-serif-editorial text-2xl font-medium leading-tight">Kutchan / Niseko</h2>
+            </div>
+            <div class="flex items-center p-0.5 rounded-full border" style="background: var(--surface-alt); border-color: var(--border);">
+              <button id="unitCBtn" class="seg-btn active font-mono-meta text-[11px] px-2 py-0.5 rounded-full">°C</button>
+              <button id="unitFBtn" class="seg-btn font-mono-meta text-[11px] px-2 py-0.5 rounded-full">°F</button>
+            </div>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-2 mb-3">
+            <div class="flex items-baseline gap-2">
+              <span id="weatherTemp" class="font-mono-meta text-4xl font-semibold tabular-nums tracking-tight">-11°C</span>
+              <span id="weatherFeels" class="font-mono-meta text-xs" style="color: var(--ink-muted);">Feels -17°C</span>
+            </div>
+            <span id="weatherCond" class="text-xs font-medium text-right" style="color: var(--ink-secondary);">Cloudy (snow soon)</span>
+          </div>
+
+          <!-- Compact stats row -->
+          <div id="weatherStats" class="grid grid-cols-3 gap-2 mb-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Out the Door Callout -->
+          <div class="subcard px-3 py-2.5 border-l-2 mb-3" style="border-left-color: var(--urgent);">
+            <div class="font-mono-meta text-[9px] uppercase tracking-wider font-semibold mb-0.5" style="color: var(--urgent);">Out the Door</div>
+            <p id="weatherOutfit" class="text-xs leading-relaxed" style="color: var(--ink-secondary);"></p>
+          </div>
+        </div>
+
+        <!-- Multi-day Outlook Strip -->
+        <div>
+          <div class="font-mono-meta text-[9px] uppercase tracking-wider mb-1.5" style="color: var(--ink-muted);">Outlook</div>
+          <div id="weatherOutlook" class="grid gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. GAME PLAN CARD -->
+      <article class="card p-4 sm:p-5 lg:col-span-4 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <p class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">Today's Focus</p>
+            <h2 class="font-serif-editorial text-2xl font-medium leading-tight">Game Plan</h2>
+          </div>
+          <span id="tasksLeftBadge" class="tag" style="background: var(--navy-soft); color: var(--navy);">3 left</span>
+        </div>
+
+        <!-- Pinned MAIN QUEST input -->
+        <div class="subcard px-3 py-2.5 mb-3 border-l-2" style="border-left-color: var(--navy);">
+          <label for="mainQuestInput" class="block font-mono-meta text-[9px] uppercase tracking-wider font-semibold mb-1" style="color: var(--navy);">
+            Main Quest · One thing today
+          </label>
+          <input
+            id="mainQuestInput"
+            type="text"
+            class="w-full bg-transparent text-xs sm:text-[13px] font-medium outline-none"
+            style="color: var(--ink);"
+            placeholder="If I only finish one thing today..."
+          />
+        </div>
+
+        <!-- Interactive Checklist -->
+        <div id="checklistItems" class="space-y-1.5 flex-1 overflow-y-auto thin-scroll max-h-44 pr-1 mb-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Quick-add form -->
+        <form id="addTaskForm" class="flex items-center gap-1.5 mt-auto pt-2 border-t" style="border-color: var(--border);">
+          <input
+            id="newTaskInput"
+            type="text"
+            placeholder="Add checklist item..."
+            class="flex-1 text-xs px-2.5 py-2 rounded-lg border outline-none transition focus:border-[var(--ink-muted)]"
+            style="background: var(--surface-alt); border-color: var(--border); color: var(--ink);"
+          />
+          <button
+            type="submit"
+            class="px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer transition hover:opacity-90 shrink-0"
+            style="background: var(--active-pill-bg); color: var(--active-pill-ink);"
+          >Add</button>
+        </form>
+      </article>
+
+      <!-- 3. INBOX TRIAGE CARD -->
+      <article class="card p-4 sm:p-5 lg:col-span-4 flex flex-col">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <p class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">Morning Mail</p>
+            <h2 class="font-serif-editorial text-2xl font-medium leading-tight">Inbox Triage</h2>
+          </div>
+          <button
+            id="inboxStatusPill"
+            class="tag cursor-pointer transition hover:opacity-80"
+            style="background: var(--amber-soft); color: var(--amber);"
+            title="Click to see how to sync Gmail"
+          >
+            Snapshot · Not Synced
+          </button>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-1">
+            <button class="seg-btn active px-2.5 py-1 rounded-full text-[11px] font-medium" data-inbox-filter="All">All</button>
+            <button class="seg-btn px-2.5 py-1 rounded-full text-[11px] font-medium" data-inbox-filter="Priority">Priority</button>
+            <button class="seg-btn px-2.5 py-1 rounded-full text-[11px] font-medium" data-inbox-filter="Packages">Packages</button>
+          </div>
+          <span id="inboxCountLabel" class="font-mono-meta text-[10px]" style="color: var(--ink-muted);">0/4 done</span>
+        </div>
+
+        <!-- Email Rows -->
+        <div id="inboxList" class="divide-y flex-1 overflow-y-auto thin-scroll max-h-56 pr-0.5" style="border-color: var(--border);">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Quick custom note -->
+        <form id="addInboxForm" class="flex items-center gap-1.5 mt-auto pt-2 border-t" style="border-color: var(--border);">
+          <input
+            id="newInboxInput"
+            type="text"
+            placeholder="Quick mail reminder / note..."
+            class="flex-1 text-xs px-2.5 py-1.5 rounded-lg border outline-none"
+            style="background: var(--surface-alt); border-color: var(--border); color: var(--ink);"
+          />
+          <button
+            type="submit"
+            class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer border transition hover:opacity-80 shrink-0"
+            style="background: var(--surface-alt); border-color: var(--border); color: var(--ink);"
+          >+ Note</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         ROW 2: FULL-WIDTH HERO "SPORTS WIRE" MODULE (Tabbed)
+    =================================================================== -->
+    <section class="card p-4 sm:p-5 lg:p-6 mb-5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 pb-4 mb-4 border-b" style="border-color: var(--border);">
+        <div class="flex flex-wrap items-baseline gap-2.5">
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold tracking-tight leading-none">SPORTS WIRE</h2>
+          <span class="font-mono-meta text-[11px]" style="color: var(--ink-muted);">Scores + Moves, Trades &amp; Roster News</span>
+        </div>
+
+        <!-- Segmented Sports Tabs -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Sports Wire Tabs">
+          <button class="seg-btn active flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium shrink-0" data-sport="nfl">
+            <span>Giants / NFL</span>
+            <span class="font-mono-meta text-[9px] px-1.5 py-0.5 rounded-full opacity-80" style="background: rgba(128,128,128,0.18);">6</span>
+          </button>
+          <button class="seg-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium shrink-0" data-sport="nba">
+            <span>Knicks / NBA</span>
+            <span class="font-mono-meta text-[9px] px-1.5 py-0.5 rounded-full opacity-80" style="background: rgba(128,128,128,0.18);">4</span>
+          </button>
+          <button class="seg-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium shrink-0" data-sport="michigan">
+            <span>Michigan (FB + BB)</span>
+            <span class="font-mono-meta text-[9px] px-1.5 py-0.5 rounded-full opacity-80" style="background: rgba(128,128,128,0.18);">3</span>
+          </button>
+          <button class="seg-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium shrink-0" data-sport="f1">
+            <span>F1 / Mercedes</span>
+            <span class="font-mono-meta text-[9px] px-1.5 py-0.5 rounded-full opacity-80" style="background: rgba(128,128,128,0.18);">4</span>
+          </button>
+          <button class="seg-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium shrink-0" data-sport="epl">
+            <span>Premier League</span>
+            <span class="font-mono-meta text-[9px] px-1.5 py-0.5 rounded-full opacity-80" style="background: rgba(128,128,128,0.18);">6</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Tab 2-Column Split Content -->
+      <div id="sportsPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROW 3: 3-COLUMN BENTO GRID (Politics | Marketing Radar | Brain Snack)
+    =================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+      <!-- 1. POLITICS -->
+      <article class="card p-4 sm:p-5 lg:col-span-5 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <p class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">Neutral &amp; Balanced</p>
+            <h2 class="font-serif-editorial text-2xl font-medium leading-tight">Politics</h2>
+          </div>
+          <span class="tag" style="background: var(--surface-muted); color: var(--ink-secondary);">TOP STORIES</span>
+        </div>
+        <div id="politicsList" class="space-y-3 text-xs leading-relaxed">
+          <!-- Populated by JS -->
+        </div>
+      </article>
+
+      <!-- 2. MARKETING RADAR -->
+      <article class="card p-4 sm:p-5 lg:col-span-4 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <p class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">Campaigns &amp; Strategy</p>
+            <h2 class="font-serif-editorial text-2xl font-medium leading-tight">Marketing Radar</h2>
+          </div>
+          <span class="tag" style="background: var(--urgent-soft); color: var(--urgent);">AD PULSE</span>
+        </div>
+        <div id="marketingList" class="space-y-3 text-xs leading-relaxed">
+          <!-- Populated by JS -->
+        </div>
+      </article>
+
+      <!-- 3. BRAIN SNACK -->
+      <article class="card p-4 sm:p-5 lg:col-span-3 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <p class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">Verified Fact</p>
+              <h2 class="font-serif-editorial text-2xl font-medium leading-tight">Brain Snack</h2>
+            </div>
+            <span id="snackCounter" class="font-mono-meta text-[10px]" style="color: var(--ink-muted);">1 / 4</span>
+          </div>
+
+          <div class="subcard p-4 mt-2">
+            <p id="brainSnackText" class="font-serif-editorial text-lg leading-snug">
+              <!-- Populated by JS -->
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="nextSnackBtn"
+          class="mt-4 w-full py-2 rounded-lg text-xs font-semibold border cursor-pointer transition hover:opacity-80"
+          style="background: var(--surface-alt); border-color: var(--border); color: var(--ink);"
+        >
+          Next snack ↻
+        </button>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         FOOTER
+    =================================================================== -->
+    <footer class="mt-6 pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono-meta" style="border-color: var(--border); color: var(--ink-muted);">
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <span><span class="kbd">1–3</span> Location</span>
+        <span><span class="kbd">←/→</span> Sports Tab</span>
+        <span><span class="kbd">T</span> Paper/Night</span>
+        <span><span class="kbd">C</span> Sync/JSON</span>
+      </div>
+      <div id="footerStamp">Data edition: Dec 26, 2026 · Static snapshot unless brief.json imported.</div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       SYNC / LIVE DATA MODAL
+  ===================================================================== -->
+  <div id="syncModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(18, 19, 22, 0.56); backdrop-filter: blur(4px);" aria-hidden="true">
+    <div class="modal-panel card w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b" style="border-color: var(--border);">
+        <div>
+          <h3 class="font-serif-editorial text-2xl font-medium leading-none">Sync / Live Data</h3>
+          <p class="font-mono-meta text-[10px] mt-1" style="color: var(--ink-muted);">Local-first bridge · No login required</p>
+        </div>
+        <button id="closeSyncBtn" class="kbd w-7 h-7 text-xs cursor-pointer hover:opacity-75" title="Close (Esc)">✕</button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="flex items-center gap-1 px-5 pt-3">
+        <button class="seg-btn active px-3 py-1.5 rounded-full text-xs font-medium" data-modal-tab="json">Load brief.json</button>
+        <button class="seg-btn px-3 py-1.5 rounded-full text-xs font-medium" data-modal-tab="gmail">Gmail &amp; Auto-Sync</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto thin-scroll flex-1">
+        <!-- Tab 1: Load brief.json -->
+        <div id="modalTabJson" class="space-y-3">
+          <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);">
+            Drop or upload a custom <code class="font-mono-meta px-1 py-0.5 rounded" style="background: var(--surface-muted);">brief.json</code> file—or paste JSON below—to update Weather, Inbox, Sports, Politics, Marketing, and Brain Snack instantly. Saved to browser <code class="font-mono-meta">localStorage</code>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer hover:opacity-80" style="background: var(--surface-alt); border-color: var(--border);">
+              Upload .json File
+              <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="downloadSampleBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer hover:opacity-80" style="background: var(--surface-alt); border-color: var(--border);">
+              Download Sample brief.json
+            </button>
+          </div>
+
+          <textarea
+            id="jsonPasteArea"
+            rows="8"
+            placeholder='Paste your brief.json payload here...'
+            class="w-full font-mono-meta text-[11px] p-3 rounded-xl border outline-none resize-y"
+            style="background: var(--surface-alt); border-color: var(--border); color: var(--ink);"
+          ></textarea>
+
+          <div id="jsonErrorBox" class="hidden text-xs font-mono-meta px-3 py-2 rounded-lg" style="background: var(--urgent-soft); color: var(--urgent);"></div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="applyJsonBtn" class="px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer transition hover:opacity-90" style="background: var(--active-pill-bg); color: var(--active-pill-ink);">
+              Apply Live Briefing
+            </button>
+            <button id="resetDefaultBtn" class="px-4 py-2 rounded-lg text-xs font-medium border cursor-pointer transition hover:opacity-80" style="background: var(--surface-alt); border-color: var(--border); color: var(--ink);">
+              Reset to Dec 26 Edition
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Gmail & Auto-Sync -->
+        <div id="modalTabGmail" class="hidden space-y-3 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+          <div class="subcard p-4 border-l-2" style="border-left-color: var(--navy);">
+            <p style="color: var(--ink);">
+              No, the dashboard runs right out of the box with no login needed — <strong>but</strong> to pull your real unread Gmail automatically, you'll want a tiny bridge (Google Apps Script or n8n Gmail node) that dumps unread subjects into a local <code class="font-mono-meta">brief.json</code> file each morning before the dashboard opens.
+            </p>
+          </div>
+          <ol class="list-decimal list-inside space-y-1.5 pl-1">
+            <li>Schedule a 7:00 AM trigger in <strong>Google Apps Script</strong> or <strong>n8n</strong>.</li>
+            <li>Read unread/starred threads and output sender, subject, snippet, timestamp, and category (<code class="font-mono-meta">Priority</code> or <code class="font-mono-meta">Packages</code>).</li>
+            <li>Save the JSON output to <code class="font-mono-meta">brief.json</code> and import it in the <em>Load brief.json</em> tab (or fetch it from localhost).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-4 right-4 z-[60] font-mono-meta text-xs px-3.5 py-2 rounded-full shadow-lg" style="background: var(--active-pill-bg); color: var(--active-pill-ink);">
+    Saved
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+  ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         LOCALSTORAGE KEYS
+      ------------------------------------------------------------------- */
+      const LS = {
+        theme: 'mb_theme_dec26',
+        city: 'mb_city_dec26',
+        unit: 'mb_unit_dec26',
+        quest: 'mb_quest_dec26',
+        tasks: 'mb_tasks_dec26',
+        inboxDone: 'mb_inbox_done_dec26',
+        inboxCustom: 'mb_inbox_custom_dec26',
+        customBrief: 'mb_custom_brief_dec26'
+      };
+
+      /* -------------------------------------------------------------------
+         VERIFIED DEC 26, 2026 DEFAULT BRIEF DATA
+      ------------------------------------------------------------------- */
+      const DEFAULT_BRIEF = {
+        weather: {
+          niseko: {
+            label: 'Kutchan / Niseko',
+            tz: 'Asia/Tokyo',
+            tzCode: 'JST',
+            tempC: -11,
+            feelsC: -17,
+            condition: 'Cloudy (snow starting soon)',
+            stats: [
+              { label: 'Wind', value: '15 mph NW' },
+              { label: 'Humidity', value: '84%' },
+              { label: 'Snow Tonight', value: '90% (19:00)' }
+            ],
+            outfit: 'Thermal base layer, windproof shell & neck gaiter — sub-zero wind chill and heavy evening snow moving in.',
+            outlook: [
+              { day: 'Sat Dec 26', hiC: -10, loC: -11, note: '80% snow' },
+              { day: 'Sun Dec 27', hiC: -6, loC: -11, note: '80% snow' },
+              { day: 'Mon Dec 28', hiC: -3, loC: -9, note: '90% snow' },
+              { day: 'Tue Dec 29', hiC: -4, loC: -8, note: '80% snow' }
+            ]
+          },
+          ann_arbor: {
+            label: 'Ann Arbor, MI',
+            tz: 'America/New_York',
+            tzCode: 'EST',
+            tempC: 1,
+            feelsC: -5,
+            condition: 'Cloudy',
+            stats: [
+              { label: 'Wind', value: '14 mph SW' },
+              { label: 'Humidity', value: '68%' },
+              { label: 'Snow Chance', value: '10%' }
+            ],
+            outfit: 'Breezy and chilly early, climbing to 6°C afternoon — light coat over a hoodie works.',
+            outlook: [
+              { day: 'Sat', hiC: 6, loC: -1, note: 'cloudy' },
+              { day: 'Sun', hiC: 3, loC: 2, note: '40% snow' },
+              { day: 'Mon', hiC: 5, loC: -1, note: 'mostly sunny' }
+            ]
+          },
+          nyc: {
+            label: 'New York, NY',
+            tz: 'America/New_York',
+            tzCode: 'EST',
+            tempC: 2,
+            feelsC: -3,
+            condition: 'Clear',
+            stats: [
+              { label: 'Wind', value: '11 mph SW' },
+              { label: 'Humidity', value: '55%' },
+              { label: 'Precip', value: '0%' }
+            ],
+            outfit: 'Crisp and clear today up to 8°C — heads up: heavy rain & 26 mph wind roll in Monday.',
+            outlook: [
+              { day: 'Sat', hiC: 8, loC: 2, note: 'clear' },
+              { day: 'Sun', hiC: 9, loC: 3, note: 'cloudy' },
+              { day: 'Mon', hiC: 8, loC: 6, note: '75% rain' }
+            ]
+          }
+        },
+        inbox: [
+          {
+            id: 's1',
+            sender: 'Delta / Travel',
+            subject: 'Upcoming Itinerary Reminder — Check-in & Bag Info',
+            snippet: 'Review seat selection and terminal update before your return leg.',
+            time: '8:14 AM',
+            category: 'Priority',
+            sample: true
+          },
+          {
+            id: 's2',
+            sender: 'Canvas (UMich)',
+            subject: 'Winter Term Syllabus Posted — Early Reading Preview',
+            snippet: 'Course modules open next week; bookmark the office hours schedule.',
+            time: 'Yesterday',
+            category: 'Priority',
+            sample: true
+          },
+          {
+            id: 's3',
+            sender: 'UPS / Mailroom',
+            subject: 'Package Delivered — Front Desk Locker Ready',
+            snippet: 'Tracking update: parcel dropped off and available for pickup.',
+            time: 'Yesterday',
+            category: 'Packages',
+            sample: true
+          },
+          {
+            id: 's4',
+            sender: 'Morning Digest',
+            subject: 'Year-End Markets, Retail & Sports Business Brief',
+            snippet: 'Holiday ad spend recap and 2027 media rights outlook.',
+            time: '6:30 AM',
+            category: 'All',
+            sample: true
+          }
+        ],
+        sports: {
+          nfl: {
+            accent: 'var(--navy)',
+            soft: 'var(--navy-soft)',
+            focusTitle: 'New York Giants',
+            focusBadge: '8-5-1 · Playoff Hunt',
+            focusLines: [
+              { label: 'Hunt', value: 'On doorstep of 1st playoff berth in 4 yrs & 1st NFC East title since 2011 (clinches division with Mon win vs. DET + Sat MIN win over WAS).' },
+              { label: 'Latest', value: 'W 21–13 vs. Cleveland Browns (Week 15, Dec 20, MetLife Stadium)' }
+            ],
+            nextGame: {
+              matchup: '@ Detroit Lions (11-3)',
+              et: 'Mon Dec 28, 8:15 PM ET',
+              jst: 'Tue Dec 29, 10:15 AM JST',
+              note: 'Week 16 MNF'
+            },
+            movesTitle: 'Giants Roster Moves',
+            moves: [
+              { tag: 'ACTIVATED', text: 'CB Korie Black activated from reserve (Dec 23)', tone: 'green' },
+              { tag: 'DEPARTURE', text: 'DL Dean Lowry signed to Steelers active roster from NYG PS (Dec 22)', tone: 'urgent' },
+              { tag: 'WAIVED', text: 'DB Tavierre Thomas waived, no recall (Dec 19)', tone: 'muted' },
+              { tag: 'CLAIMED', text: 'OLB Von Miller claimed off waivers from Cowboys (Dec 2)', tone: 'navy' },
+              { tag: 'PRACTICE', text: 'RB Tyrone Tracy Jr. designated for return (Dec 2)', tone: 'green' },
+              { tag: 'KEY 2026 ACQ', text: 'Acquired QB J.J. McCarthy from MIN for 2027 5th-rd pick (Sep 28); traded Dexter Lawrence to CIN in Apr for No. 10 overall (drafted OL Francis Mauigoa; also took LB Arvell Reese at No. 5).', tone: 'navy' }
+            ],
+            leagueTitle: 'NFL League-Wide Pulse',
+            league: [
+              { tag: 'RESULT', text: 'Bears 21, Packers 19 (Christmas) — Chicago clinches playoff berth; can lock up NFC North in Week 17 vs. Lions.', tone: 'green' },
+              { tag: 'RESULT', text: 'Bills 24, Broncos 20 (Christmas) — Josh Allen hits DJ Moore for a 46-yd game-winning TD with 1:10 left, ending Denver\'s one-score streak.', tone: 'green' },
+              { tag: 'RESULT', text: 'Seahawks 20, Rams 13 (Christmas Night) — Seattle opens a 2-game lead over 8-7 Rams & 8-7 Packers for the final NFC wild-card spot.', tone: 'green' },
+              { tag: 'PLAYOFFS', text: 'Lions have clinched a playoff spot; Panthers already locked up NFC South.', tone: 'navy' },
+              { tag: 'WATCH TODAY', text: 'Commanders @ Vikings (Sat 8:00 PM ET / Sun 10:00 AM JST) — Minnesota win helps set up Giants\' Monday night NFC East clinch chance.', tone: 'urgent' }
+            ]
+          },
+          nba: {
+            accent: 'var(--navy)',
+            soft: 'var(--navy-soft)',
+            focusTitle: 'New York Knicks',
+            focusBadge: '15-16 · 4-Game Skid',
+            focusLines: [
+              { label: 'Form', value: 'Dropped 9 of last 12; 1st time under .500 after 30 games since 2021–22.' },
+              { label: 'Latest', value: 'L 91–93 vs. San Antonio Spurs (Christmas Day Finals Rematch, MSG) — Wembanyama 41 pts / 13 reb (19-22 FT); Brunson 32 pts (15 in 4Q), Hart 17/10, Towns 15/11.' }
+            ],
+            nextGame: {
+              matchup: 'vs. Brooklyn Nets',
+              et: 'Sun Dec 27, 6:00 PM ET',
+              jst: 'Mon Dec 28, 8:00 AM JST',
+              note: 'Then @ Utah Jazz Dec 30'
+            },
+            movesTitle: 'Knicks Contract & Trade Moves',
+            moves: [
+              { tag: 'EXTENSION', text: 'Karl-Anthony Towns signed 4-yr, $220M extension on Dec 24 — roughly $56M below max, keeping NY out of the second apron.', tone: 'green' },
+              { tag: 'TRADE BUZZ', text: 'Extension signals core commitment despite rival teams circling Towns, OG Anunoby, and Josh Hart ahead of the Feb 11 deadline.', tone: 'amber' }
+            ],
+            leagueTitle: 'NBA League-Wide & Trade Market',
+            league: [
+              { tag: 'TRADE DONE', text: 'Pelicans → Suns: Dejounte Murray traded to Phoenix for Jalen Green, a 2nd-rd pick, and a 2nd-rd swap.', tone: 'urgent' },
+              { tag: 'TRADE DONE', text: 'Pelicans → Nets: Brooklyn acquired Trey Murphy III & Jordan Poole for Michael Porter Jr., Terance Mann, two 1sts & two 2nds.', tone: 'urgent' },
+              { tag: 'RUMOR', text: 'Deadline Targets (Feb 11, 2027): Anthony Davis (Wizards, 24.5 PPG / 10.8 RPG) and Domantas Sabonis headlining trade chatter; Herb Jones also monitored.', tone: 'amber' },
+              { tag: 'RESULT', text: 'Christmas Slate: Celtics crushed Heat 131–85 (Tatum 30 pts; Giannis 21 pts for Miami); Thunder, Nuggets, and 76ers (LeBron vs. Lakers in LA) also won.', tone: 'green' }
+            ]
+          },
+          michigan: {
+            accent: 'var(--navy)',
+            soft: 'var(--navy-soft)',
+            focusTitle: 'Michigan Football',
+            focusBadge: '6–6 · Bowl: None',
+            focusLines: [
+              { label: '2026 Season', value: 'Finished 6–6 (45–0 loss to Ohio State). Major staff overhaul underway.' }
+            ],
+            nextGame: null,
+            movesTitle: 'Football Overhaul & Portal',
+            moves: [
+              { tag: 'COACHING HIRE', text: 'Hired Jake Dickert (ex-Wake Forest, 12-win CFP team) on a 6-year, $64M contract after firing Kyle Whittingham after one season. Dickert cleared out prior assistants & strength staff.', tone: 'navy' },
+              { tag: 'PORTAL', text: '14+ Wolverines have entered the transfer portal — including starting punter Hudson Hollenbeck (Dec 23).', tone: 'urgent' },
+              { tag: 'RECRUITING', text: 'Kicker commit Jung received release from signed agreement, then reclassified to 2028 while reportedly staying verbally committed to Michigan.', tone: 'amber' }
+            ],
+            leagueTitle: 'Michigan Basketball (Men\'s & Women\'s)',
+            league: [
+              { tag: 'MBB · 8–5', text: 'Interim HC: Mike Boynton Jr. (after Dusty May left for NBA). 1–1 Big Ten.', tone: 'navy' },
+              { tag: 'RESULT · MBB', text: 'W 106–74 vs. Detroit Mercy (Dec 21, Crisler) — Elliot Cadeau 30 pts / 10 ast / 7 reb; freshman Quinn Costello 20 pts (6-10 3PT); Roddy Gayle Jr. 14 pts.', tone: 'green' },
+              { tag: 'NEXT · MBB', text: 'vs. Toledo Rockets — Wed Dec 30, 12:00 PM ET / Thu Dec 31, 2:00 AM JST (then vs. Washington Jan 2).', tone: 'muted' },
+              { tag: 'RESULT · WBB', text: 'Undefeated 12–0! Beat Detroit Mercy 81–44 (Dec 21). Next: vs. Michigan State (Tue Dec 29, 6:00 PM ET / Wed Dec 30, 8:00 AM JST).', tone: 'green' },
+              { tag: 'ALUMNI NBA', text: '2026 national champ Yaxel Lendeborg turning heads early in his rookie season with the Golden State Warriors.', tone: 'navy' }
+            ]
+          },
+          f1: {
+            accent: 'var(--teal)',
+            soft: 'var(--teal-soft)',
+            focusTitle: 'Mercedes-AMG Petronas F1',
+            focusBadge: '2026 Constructors\' & WDC',
+            focusLines: [
+              { label: '2026 Crown', value: 'World Constructors\' Champions (9th in 13 seasons; 1st since 2021) + Kimi Antonelli officially crowned 2026 World Drivers\' Champion at FIA Gala in Shanghai (youngest-ever WDC, 10 wins, 442 pts; George Russell won 3). Both signed through at least 2027.' }
+            ],
+            nextGame: {
+              matchup: '2027 Bahrain Season Opener',
+              et: 'Mar 14, 2027',
+              jst: '4 Pre-Season Test Days',
+              note: 'Winter Off-Season'
+            },
+            movesTitle: 'Mercedes 2027 Focus',
+            moves: [
+              { tag: '2027 OUTLOOK', text: 'Toto Wolff & deputy boss Bradley Lord warn against expecting a repeat — early-2026 cushion faded by Abu Dhabi; forecasting a tight 4-way fight (Mercedes, McLaren, Ferrari, Red Bull).', tone: 'teal' },
+              { tag: 'TECHNICAL', text: 'Team dissecting why late-2026 upgrades struggled more on older tarmac vs. newer surfaces ahead of Bahrain testing.', tone: 'muted' }
+            ],
+            leagueTitle: 'Overall F1 & 2027 Regulation Changes',
+            league: [
+              { tag: 'SHOCK EXIT', text: 'Frédéric Vasseur resigned as Ferrari team principal for personal reasons (Dec 14), followed by a second high-profile Ferrari departure.', tone: 'urgent' },
+              { tag: 'MOVE', text: 'Ex-Audi boss Jonathan Wheatley joined Aston Martin as team principal (Dec 10).', tone: 'navy' },
+              { tag: 'RULES 2027', text: 'MGU-K max power drops (ICE:EV split shifts from 53:47 → 58:42), simplified floor/T-tray & shallower rear wings, race distance trimmed to ~290km, and 4 pre-season testing days before Bahrain opener (Mar 14, 2027).', tone: 'amber' },
+              { tag: 'SEASON FINALE', text: 'Max Verstappen won Abu Dhabi (record 6th win there); McLaren hit with $10M cost after Norris\'s penalty.', tone: 'muted' }
+            ]
+          },
+          epl: {
+            accent: 'var(--navy)',
+            soft: 'var(--navy-soft)',
+            focusTitle: 'Premier League Snapshot',
+            focusBadge: '16 GP · Boxing Day',
+            table: [
+              { pos: '1', team: 'Arsenal', pts: '37', gd: '+14' },
+              { pos: '2', team: 'Man City', pts: '31', gd: '+11' },
+              { pos: '3', team: 'Brighton', pts: '30', gd: '+21' },
+              { pos: '4', team: 'Liverpool', pts: '29', gd: '+7' },
+              { pos: '5', team: 'Leeds', pts: '27', gd: '—' }
+            ],
+            dropZone: 'Drop Zone: 18. Crystal Palace (12) · 19. Ipswich (12) · 20. Man United (11 — bottom at Christmas for 1st time in 90 yrs under Pochettino).',
+            fixtures: [
+              { match: 'Aston Villa vs. Leeds', et: '7:30 AM ET', jst: '9:30 PM JST' },
+              { match: 'Spurs vs. Bournemouth', et: '10:00 AM ET', jst: '12:00 AM JST' },
+              { match: 'Fulham vs. Brighton', et: '10:00 AM ET', jst: '12:00 AM JST' },
+              { match: 'Hull City vs. Liverpool', et: '12:30 PM ET', jst: '2:30 AM JST' },
+              { match: 'Newcastle vs. Man City', et: '3:00 PM ET', jst: '5:00 AM JST', marquee: true }
+            ],
+            sundayNote: 'Sun Dec 27: Coventry vs. Chelsea (9 AM ET), Man Utd vs. Nott\'m Forest (11:30 AM ET), Crystal Palace vs. Arsenal (2 PM ET).',
+            leagueTitle: 'January 2027 Transfer Window & Moves (Opens Jan 1)',
+            league: [
+              { tag: 'CONFIRMED', text: 'Tottenham agreed permanent sale of Richarlison to Trabzonspor (effective Jan 1).', tone: 'green' },
+              { tag: 'CONTRACT', text: 'Aston Villa signed Emiliano Buendía to a 2-yr extension through 2029 (Dec 25).', tone: 'navy' },
+              { tag: 'RUMOR', text: 'Arsenal chasing RB Leipzig winger Antonio Nusa (reported reduced asking price).', tone: 'amber' },
+              { tag: 'RUMOR', text: 'Liverpool holding talks on Lamine Camara & tracking ~£70M Yankuba Minteh.', tone: 'amber' },
+              { tag: 'RUMOR', text: 'Man Utd nearing ~£12M Louis Page deal; Amad Diallo linked with possible exit.', tone: 'amber' },
+              { tag: 'RUMOR', text: 'Chelsea reportedly offered Alejandro Garnacho to Fenerbahçe.', tone: 'amber' }
+            ]
+          }
+        },
+        politics: [
+          {
+            tag: 'DEFENSE / CARIBBEAN',
+            title: 'U.S. Warship Off Cuba',
+            body: 'USS Hershel "Woody" Williams spotted near Cuba following U.S. drills near Guantanamo Bay. The Trump administration has hinted at potential action without outlining a post-action plan; Havana vowed to resist.'
+          },
+          {
+            tag: 'CONGRESS / TECH',
+            title: 'AI Chip Export Bill & Spending',
+            body: 'After signing H.R. 1520 (FY2027 partial full-year & continuing appropriations, Dec 12), President Trump indicated Dec 24 he intends to sign a bipartisan AI chip export control bill.'
+          },
+          {
+            tag: 'MIDDLE EAST',
+            title: 'New Israeli Government',
+            body: 'Opposition leader Gadi Eisenkot announced a new coalition government, setting the stage for Benjamin Netanyahu\'s exit.'
+          },
+          {
+            tag: 'GLOBAL',
+            title: 'Hormuz & ICC Sanctions',
+            body: 'Maritime disruption continues in the Strait of Hormuz amid an inquiry into a U.S. F-16 crash nearby. In The Hague, the ICC registrar urged member states to establish euro-based funding to counter U.S. sanctions.'
+          }
+        ],
+        marketing: [
+          {
+            tag: 'BRAND FILM / RETAIL',
+            title: 'LEGO Holiday Workshop',
+            body: 'One 2×4 brick travels across Avengers, Ferrari & E.T. sets to Daft Punk\'s "One More Time" — modular scenes double as category ads pointing directly to 39 featured SKUs.'
+          },
+          {
+            tag: 'OMNICHANNEL',
+            title: 'John Lewis "Gloria & Pickles"',
+            body: '20th Christmas film ties directly to physical vinyl/CD sales of Sam Fender\'s Rolling Stones cover, donating profits to Action for Children.'
+          },
+          {
+            tag: 'SONIC + OPS',
+            title: 'KFC Japan',
+            body: 'Pairs Guinness-recognized seasonal track (Suteki na Holiday) with incentives for off-peak online pickup slots — marketing solving fulfillment congestion.'
+          },
+          {
+            tag: 'DOOH',
+            title: 'Time Out Market Ad Network',
+            body: 'Launching a global digital out-of-home network starting in Barcelona & New York, expanding to Lisbon & Porto.'
+          }
+        ],
+        brainSnacks: [
+          'One 200 mL glass of water contains ~6.7 × 10²⁴ molecules — more than the number of glasses of water in all of Earth\'s oceans combined.',
+          'Identical twins don\'t have identical fingerprints — umbilical cord length, position in the womb, and growth speed shape every ridge.',
+          'Earth\'s rotation is slowing so a day lengthens by ~1.8 seconds per century. 600 million years ago, a full day lasted only 21 hours.',
+          'Oxford University is older than the Aztec Empire. Teaching began at Oxford around 1096; Tenochtitlán was founded in 1325.'
+        ]
+      };
+
+      const DEFAULT_TASKS = [
+        { id: 't1', text: 'Check Sat night NFL kickoff times & Giants clinch scenario', done: false },
+        { id: 't2', text: 'Review Boxing Day Newcastle vs Man City lineup', done: false },
+        { id: 't3', text: 'Set up macOS wake script for Morning Brief', done: false }
+      ];
+
+      /* -------------------------------------------------------------------
+         APP STATE
+      ------------------------------------------------------------------- */
+      let brief = loadBrief();
+      let currentTheme = localStorage.getItem(LS.theme) || 'paper';
+      let currentCity = localStorage.getItem(LS.city) || 'niseko';
+      let currentUnit = localStorage.getItem(LS.unit) || 'C';
+      let currentSport = 'nfl';
+      let currentInboxFilter = 'All';
+      let snackIdx = 0;
+
+      let tasks = safeParse(localStorage.getItem(LS.tasks), DEFAULT_TASKS);
+      let inboxDone = safeParse(localStorage.getItem(LS.inboxDone), []);
+      let inboxCustom = safeParse(localStorage.getItem(LS.inboxCustom), []);
+
+      const SPORT_ORDER = ['nfl', 'nba', 'michigan', 'f1', 'epl'];
+
+      /* -------------------------------------------------------------------
+         HELPERS
+      ------------------------------------------------------------------- */
+      function safeParse(raw, fallback) {
+        try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+      }
+
+      function loadBrief() {
+        const custom = safeParse(localStorage.getItem(LS.customBrief), null);
+        if (custom && typeof custom === 'object') {
+          return { ...DEFAULT_BRIEF, ...custom };
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_BRIEF));
+      }
+
+      function cToF(c) { return Math.round((c * 9) / 5 + 32); }
+
+      function fmtTemp(c) {
+        return currentUnit === 'F' ? `${cToF(c)}°F` : `${c}°C`;
+      }
+
+      function esc(str) {
+        const d = document.createElement('div');
+        d.textContent = String(str ?? '');
+        return d.innerHTML;
+      }
+
+      function toneStyle(tone) {
+        switch (tone) {
+          case 'green': return 'background: var(--green-soft); color: var(--green);';
+          case 'urgent': return 'background: var(--urgent-soft); color: var(--urgent);';
+          case 'navy': return 'background: var(--navy-soft); color: var(--navy);';
+          case 'teal': return 'background: var(--teal-soft); color: var(--teal);';
+          case 'amber': return 'background: var(--amber-soft); color: var(--amber);';
+          default: return 'background: var(--surface-muted); color: var(--ink-secondary);';
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
+      }
+
+      /* -------------------------------------------------------------------
+         THEME
+      ------------------------------------------------------------------- */
+      function applyTheme(t) {
+        currentTheme = t === 'night' ? 'night' : 'paper';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        localStorage.setItem(LS.theme, currentTheme);
+        document.getElementById('themeIcon').textContent = currentTheme === 'night' ? '☀' : '☾';
+        document.getElementById('themeLabel').textContent = currentTheme === 'night' ? 'Night' : 'Paper';
+      }
+
+      function toggleTheme() {
+        applyTheme(currentTheme === 'paper' ? 'night' : 'paper');
+        showToast(currentTheme === 'night' ? 'Night Desk theme' : 'Morning Paper theme');
+      }
+
+      /* -------------------------------------------------------------------
+         CLOCK & CITY
+      ------------------------------------------------------------------- */
+      function updateClock() {
+        const w = (brief.weather && brief.weather[currentCity]) || DEFAULT_BRIEF.weather.niseko;
+        const now = new Date();
+        const t = new Intl.DateTimeFormat('en-US', {
+          timeZone: w.tz,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(now);
+        document.getElementById('liveClock').textContent = t;
+        document.getElementById('liveTzLabel').textContent = w.tzCode;
+      }
+
+      function setCity(cityKey) {
+        if (!DEFAULT_BRIEF.weather[cityKey]) return;
+        currentCity = cityKey;
+        localStorage.setItem(LS.city, cityKey);
+        document.querySelectorAll('[data-city]').forEach(b => {
+          b.classList.toggle('active', b.dataset.city === cityKey);
+        });
+        updateClock();
+        renderWeather();
+        renderSports();
+      }
+
+      /* -------------------------------------------------------------------
+         WEATHER
+      ------------------------------------------------------------------- */
+      function renderWeather() {
+        const w = (brief.weather && brief.weather[currentCity]) || DEFAULT_BRIEF.weather.niseko;
+        document.getElementById('weatherCity').textContent = w.label;
+        document.getElementById('weatherTemp').textContent = fmtTemp(w.tempC);
+        document.getElementById('weatherFeels').textContent = `Feels ${fmtTemp(w.feelsC)}`;
+        document.getElementById('weatherCond').textContent = w.condition;
+        document.getElementById('weatherOutfit').textContent = w.outfit;
+
+        document.getElementById('unitCBtn').classList.toggle('active', currentUnit === 'C');
+        document.getElementById('unitFBtn').classList.toggle('active', currentUnit === 'F');
+
+        document.getElementById('weatherStats').innerHTML = (w.stats || []).map(s => `
+          <div class="subcard px-2 py-1.5">
+            <div class="font-mono-meta text-[9px] uppercase" style="color: var(--ink-muted);">${esc(s.label)}</div>
+            <div class="font-mono-meta text-[11px] font-semibold mt-0.5 leading-tight">${esc(s.value)}</div>
+          </div>
+        `).join('');
+
+        const cols = w.outlook.length >= 4 ? 'grid-cols-4' : 'grid-cols-3';
+        const outEl = document.getElementById('weatherOutlook');
+        outEl.className = `grid ${cols} gap-1.5`;
+        outEl.innerHTML = w.outlook.map(o => `
+          <div class="subcard px-2 py-1.5 text-center">
+            <div class="font-mono-meta text-[9px] font-medium truncate" style="color: var(--ink-muted);">${esc(o.day)}</div>
+            <div class="font-mono-meta text-[11px] font-semibold tabular-nums mt-0.5">${fmtTemp(o.hiC).replace(/[CF]/, '')}/${fmtTemp(o.loC).replace(/[CF]/, '')}</div>
+            <div class="text-[10px] truncate mt-0.5" style="color: var(--ink-secondary);">${esc(o.note)}</div>
+          </div>
+        `).join('');
+      }
+
+      /* -------------------------------------------------------------------
+         GAME PLAN
+      ------------------------------------------------------------------- */
+      function initMainQuest() {
+        const input = document.getElementById('mainQuestInput');
+        input.value = localStorage.getItem(LS.quest) || 'Get out for a clean morning ski session & prep evening plan';
+        input.addEventListener('input', () => {
+          localStorage.setItem(LS.quest, input.value);
+        });
+      }
+
+      function renderTasks() {
+        const left = tasks.filter(t => !t.done).length;
+        document.getElementById('tasksLeftBadge').textContent = `${left} left`;
+        const el = document.getElementById('checklistItems');
+
+        if (!tasks.length) {
+          el.innerHTML = `<div class="py-4 text-center text-xs font-mono-meta" style="color: var(--ink-muted);">All clear for today.</div>`;
+          return;
+        }
+
+        el.innerHTML = tasks.map(t => `
+          <div class="subcard px-2.5 py-2 flex items-center gap-2">
+            <button
+              data-toggle-task="${esc(t.id)}"
+              class="w-4 h-4 rounded border flex items-center justify-center text-[10px] shrink-0 cursor-pointer transition"
+              style="${t.done ? 'background: var(--green); border-color: var(--green); color: #fff;' : 'border-color: var(--border-strong); background: var(--surface);'}"
+              aria-label="Toggle task"
+            >${t.done ? '✓' : ''}</button>
+            <span class="text-xs flex-1 ${t.done ? 'line-through opacity-50' : ''}">${esc(t.text)}</span>
+            <button data-del-task="${esc(t.id)}" class="font-mono-meta text-xs px-1 opacity-45 hover:opacity-100 cursor-pointer" title="Delete">×</button>
+          </div>
+        `).join('');
+
+        el.querySelectorAll('[data-toggle-task]').forEach(b => {
+          b.addEventListener('click', () => {
+            tasks = tasks.map(t => t.id === b.dataset.toggleTask ? { ...t, done: !t.done } : t);
+            localStorage.setItem(LS.tasks, JSON.stringify(tasks));
+            renderTasks();
+          });
+        });
+
+        el.querySelectorAll('[data-del-task]').forEach(b => {
+          b.addEventListener('click', () => {
+            tasks = tasks.filter(t => t.id !== b.dataset.delTask);
+            localStorage.setItem(LS.tasks, JSON.stringify(tasks));
+            renderTasks();
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         INBOX TRIAGE
+      ------------------------------------------------------------------- */
+      function renderInbox() {
+        const base = Array.isArray(brief.inbox) ? brief.inbox : DEFAULT_BRIEF.inbox;
+        const all = [...inboxCustom, ...base];
+        const doneSet = new Set(inboxDone);
+        const cleared = all.filter(i => doneSet.has(i.id)).length;
+
+        document.getElementById('inboxCountLabel').textContent = `${cleared}/${all.length} done`;
+        document.querySelectorAll('[data-inbox-filter]').forEach(b => {
+          b.classList.toggle('active', b.dataset.inboxFilter === currentInboxFilter);
+        });
+
+        const filtered = currentInboxFilter === 'All'
+          ? all
+          : all.filter(i => i.category === currentInboxFilter);
+
+        const listEl = document.getElementById('inboxList');
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="py-6 text-center text-xs font-mono-meta" style="color: var(--ink-muted);">No items in ${esc(currentInboxFilter)}.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(item => {
+          const isDone = doneSet.has(item.id);
+          const dotColor = item.category === 'Priority'
+            ? 'var(--urgent)'
+            : item.category === 'Packages'
+              ? 'var(--navy)'
+              : 'var(--ink-muted)';
+
+          return `
+            <div class="inbox-row flex items-start gap-2.5 py-2.5 px-1.5 rounded-lg ${isDone ? 'done' : ''}" style="border-color: var(--border);">
+              <button
+                data-toggle-inbox="${esc(item.id)}"
+                class="mt-0.5 w-4 h-4 rounded border flex items-center justify-center text-[10px] shrink-0 cursor-pointer"
+                style="${isDone ? 'background: var(--green); border-color: var(--green); color: #fff;' : 'border-color: var(--border-strong); background: var(--surface-alt);'}"
+                title="${isDone ? 'Restore' : 'Archive / Done'}"
+              >${isDone ? '✓' : ''}</button>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background: ${dotColor};"></span>
+                    <span class="inbox-subject text-xs font-semibold truncate">${esc(item.subject)}</span>
+                  </div>
+                  <span class="font-mono-meta text-[9px] shrink-0" style="color: var(--ink-muted);">${esc(item.time)}</span>
+                </div>
+                <p class="text-[11px] truncate mt-0.5" style="color: var(--ink-secondary);">${esc(item.snippet)}</p>
+                <div class="flex items-center gap-1.5 mt-1">
+                  <span class="font-mono-meta text-[9px]" style="color: var(--ink-muted);">${esc(item.sender)}</span>
+                  ${item.sample ? `<span class="font-mono-meta text-[8px] px-1 py-0.2 rounded uppercase" style="background: var(--surface-muted); color: var(--ink-muted);">Sample</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-toggle-inbox]').forEach(b => {
+          b.addEventListener('click', () => {
+            const id = b.dataset.toggleInbox;
+            if (doneSet.has(id)) inboxDone = inboxDone.filter(x => x !== id);
+            else inboxDone.push(id);
+            localStorage.setItem(LS.inboxDone, JSON.stringify(inboxDone));
+            renderInbox();
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         SPORTS WIRE (2-Column Split with Timezone Highlight)
+      ------------------------------------------------------------------- */
+      function formatKickoff(et, jst) {
+        const isJst = currentCity === 'niseko';
+        return isJst
+          ? `<span class="font-semibold" style="color: var(--ink);">${esc(jst)}</span> <span style="color: var(--ink-muted);">/ ${esc(et)}</span>`
+          : `<span class="font-semibold" style="color: var(--ink);">${esc(et)}</span> <span style="color: var(--ink-muted);">/ ${esc(jst)}</span>`;
+      }
+
+      function renderSports() {
+        document.querySelectorAll('[data-sport]').forEach(b => {
+          b.classList.toggle('active', b.dataset.sport === currentSport);
+        });
+
+        const data = (brief.sports && brief.sports[currentSport]) || DEFAULT_BRIEF.sports[currentSport];
+        const panel = document.getElementById('sportsPanel');
+
+        let leftHtml = '';
+
+        if (currentSport === 'epl') {
+          leftHtml = `
+            <div class="lg:col-span-5 flex flex-col gap-3 tab-enter">
+              <div class="subcard p-4 border-t-2" style="border-top-color: ${data.accent};">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="font-serif-editorial text-xl font-semibold">${esc(data.focusTitle)}</h3>
+                  <span class="tag" style="background: ${data.soft}; color: ${data.accent};">${esc(data.focusBadge)}</span>
+                </div>
+
+                <!-- Mini Table -->
+                <div class="font-mono-meta text-[11px] divide-y mb-2.5" style="border-color: var(--border);">
+                  <div class="grid grid-cols-12 pb-1 text-[9px] uppercase" style="color: var(--ink-muted);">
+                    <span class="col-span-1">#</span><span class="col-span-7">Club</span><span class="col-span-2 text-right">Pts</span><span class="col-span-2 text-right">GD</span>
+                  </div>
+                  ${data.table.map(r => `
+                    <div class="grid grid-cols-12 py-1" style="border-color: var(--border);">
+                      <span class="col-span-1" style="color: var(--ink-muted);">${esc(r.pos)}</span>
+                      <span class="col-span-7 font-semibold">${esc(r.team)}</span>
+                      <span class="col-span-2 text-right font-semibold tabular-nums">${esc(r.pts)}</span>
+                      <span class="col-span-2 text-right tabular-nums" style="color: var(--ink-secondary);">${esc(r.gd)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+                <p class="text-[11px] leading-relaxed" style="color: var(--urgent);">${esc(data.dropZone)}</p>
+              </div>
+
+              <!-- Boxing Day Fixtures -->
+              <div class="subcard p-4">
+                <div class="font-mono-meta text-[10px] uppercase tracking-wider font-semibold mb-2" style="color: var(--ink-muted);">
+                  Sat Dec 26 Boxing Day (${currentCity === 'niseko' ? 'JST highlighted' : 'ET highlighted'})
+                </div>
+                <div class="space-y-1.5">
+                  ${data.fixtures.map(f => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs py-1 border-b last:border-b-0" style="border-color: var(--border);">
+                      <span class="font-semibold flex items-center gap-1.5">
+                        ${esc(f.match)}
+                        ${f.marquee ? `<span class="tag" style="background: var(--urgent-soft); color: var(--urgent);">MARQUEE</span>` : ''}
+                      </span>
+                      <span class="font-mono-meta text-[10px]">${formatKickoff(f.et, f.jst)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+                <p class="text-[11px] mt-2.5 pt-2 border-t leading-relaxed" style="border-color: var(--border); color: var(--ink-secondary);">${esc(data.sundayNote)}</p>
+              </div>
+            </div>
+          `;
+        } else {
+          const nextBlock = data.nextGame ? `
+            <div class="mt-3 pt-3 border-t flex flex-col gap-1" style="border-color: var(--border);">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-meta text-[9px] uppercase tracking-wider" style="color: var(--ink-muted);">Next Up · ${esc(data.nextGame.note)}</span>
+                <span class="font-mono-meta text-[9px]" style="color: var(--ink-muted);">${currentCity === 'niseko' ? 'JST first' : 'ET first'}</span>
+              </div>
+              <div class="text-xs font-semibold">${esc(data.nextGame.matchup)}</div>
+              <div class="font-mono-meta text-[11px]">${formatKickoff(data.nextGame.et, data.nextGame.jst)}</div>
+            </div>
+          ` : '';
+
+          leftHtml = `
+            <div class="lg:col-span-5 flex flex-col gap-3 tab-enter">
+              <div class="subcard p-4 border-t-2" style="border-top-color: ${data.accent};">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <h3 class="font-serif-editorial text-xl font-semibold">${esc(data.focusTitle)}</h3>
+                  <span class="tag" style="background: ${data.soft}; color: ${data.accent};">${esc(data.focusBadge)}</span>
+                </div>
+                <div class="space-y-2 text-xs leading-relaxed">
+                  ${data.focusLines.map(fl => `
+                    <p style="color: var(--ink-secondary);"><strong style="color: var(--ink);">${esc(fl.label)}:</strong> ${esc(fl.value)}</p>
+                  `).join('')}
+                </div>
+                ${nextBlock}
+              </div>
+
+              <div class="subcard p-4">
+                <div class="font-mono-meta text-[10px] uppercase tracking-wider font-semibold mb-2.5" style="color: var(--ink-muted);">${esc(data.movesTitle)}</div>
+                <div class="space-y-2">
+                  ${data.moves.map(m => `
+                    <div class="text-xs leading-relaxed">
+                      <span class="tag mr-1.5" style="${toneStyle(m.tone)}">${esc(m.tag)}</span>
+                      <span style="color: var(--ink-secondary);">${esc(m.text)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const rightHtml = `
+          <div class="lg:col-span-7 flex flex-col gap-2.5 tab-enter">
+            <div class="font-mono-meta text-[10px] uppercase tracking-wider font-semibold mb-0.5" style="color: var(--ink-muted);">
+              ${esc(data.leagueTitle)}
+            </div>
+            ${data.league.map(item => `
+              <div class="subcard px-3.5 py-2.5 text-xs leading-relaxed">
+                <span class="tag mr-1.5" style="${toneStyle(item.tone)}">${esc(item.tag)}</span>
+                <span style="color: var(--ink-secondary);">${esc(item.text)}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        panel.innerHTML = leftHtml + rightHtml;
+      }
+
+      /* -------------------------------------------------------------------
+         POLITICS, MARKETING, BRAIN SNACK
+      ------------------------------------------------------------------- */
+      function renderBottomRow() {
+        const pol = Array.isArray(brief.politics) ? brief.politics : DEFAULT_BRIEF.politics;
+        document.getElementById('politicsList').innerHTML = pol.map(p => `
+          <div class="pb-2.5 border-b last:border-b-0 last:pb-0" style="border-color: var(--border);">
+            <span class="tag mb-1" style="background: var(--surface-muted); color: var(--ink-secondary);">${esc(p.tag)}</span>
+            <h3 class="font-semibold text-[13px] mb-0.5">${esc(p.title)}</h3>
+            <p style="color: var(--ink-secondary);">${esc(p.body)}</p>
+          </div>
+        `).join('');
+
+        const mkt = Array.isArray(brief.marketing) ? brief.marketing : DEFAULT_BRIEF.marketing;
+        document.getElementById('marketingList').innerHTML = mkt.map(m => `
+          <div class="pb-2.5 border-b last:border-b-0 last:pb-0" style="border-color: var(--border);">
+            <span class="tag mb-1" style="background: var(--urgent-soft); color: var(--urgent);">${esc(m.tag)}</span>
+            <h3 class="font-semibold text-[13px] mb-0.5">${esc(m.title)}</h3>
+            <p style="color: var(--ink-secondary);">${esc(m.body)}</p>
+          </div>
+        `).join('');
+
+        renderSnack();
+      }
+
+      function renderSnack() {
+        const snacks = Array.isArray(brief.brainSnacks) && brief.brainSnacks.length ? brief.brainSnacks : DEFAULT_BRIEF.brainSnacks;
+        snackIdx = snackIdx % snacks.length;
+        document.getElementById('brainSnackText').textContent = snacks[snackIdx];
+        document.getElementById('snackCounter').textContent = `${snackIdx + 1} / ${snacks.length}`;
+      }
+
+      /* -------------------------------------------------------------------
+         SYNC STATUS BADGE
+      ------------------------------------------------------------------- */
+      function updateSyncBadge() {
+        const hasCustom = !!localStorage.getItem(LS.customBrief);
+        const badge = document.getElementById('editionModeBadge');
+        const inboxPill = document.getElementById('inboxStatusPill');
+        const footer = document.getElementById('footerStamp');
+        if (hasCustom) {
+          badge.textContent = 'LIVE BRIEF.JSON';
+          badge.style.background = 'var(--green-soft)';
+          badge.style.color = 'var(--green)';
+          inboxPill.textContent = 'Synced · brief.json';
+          inboxPill.style.background = 'var(--green-soft)';
+          inboxPill.style.color = 'var(--green)';
+          footer.textContent = 'Live brief.json loaded from browser localStorage.';
+        } else {
+          badge.textContent = 'EDITION 01';
+          badge.style.background = 'var(--surface-muted)';
+          badge.style.color = 'var(--ink-secondary)';
+          inboxPill.textContent = 'Snapshot · Not Synced';
+          inboxPill.style.background = 'var(--amber-soft)';
+          inboxPill.style.color = 'var(--amber)';
+          footer.textContent = 'Data edition: Dec 26, 2026 · Static snapshot unless brief.json imported.';
+        }
+      }
+
+      function renderAll() {
+        updateSyncBadge();
+        renderWeather();
+        renderTasks();
+        renderInbox();
+        renderSports();
+        renderBottomRow();
+      }
+
+      /* -------------------------------------------------------------------
+         MODAL
+      ------------------------------------------------------------------- */
+      const syncModal = document.getElementById('syncModal');
+      function openSyncModal(defaultTab = 'json') {
+        syncModal.classList.add('open');
+        syncModal.setAttribute('aria-hidden', 'false');
+        switchModalTab(defaultTab);
+        document.getElementById('jsonErrorBox').classList.add('hidden');
+      }
+      function closeSyncModal() {
+        syncModal.classList.remove('open');
+        syncModal.setAttribute('aria-hidden', 'true');
+      }
+      function switchModalTab(tab) {
+        document.querySelectorAll('[data-modal-tab]').forEach(b => {
+          b.classList.toggle('active', b.dataset.modalTab === tab);
+        });
+        document.getElementById('modalTabJson').classList.toggle('hidden', tab !== 'json');
+        document.getElementById('modalTabGmail').classList.toggle('hidden', tab !== 'gmail');
+      }
+
+      /* -------------------------------------------------------------------
+         EVENT BINDINGS
+      ------------------------------------------------------------------- */
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('openSyncBtn').addEventListener('click', () => openSyncModal('json'));
+      document.getElementById('inboxStatusPill').addEventListener('click', () => openSyncModal('gmail'));
+      document.getElementById('closeSyncBtn').addEventListener('click', closeSyncModal);
+      syncModal.addEventListener('click', e => { if (e.target === syncModal) closeSyncModal(); });
+
+      document.querySelectorAll('[data-modal-tab]').forEach(b => {
+        b.addEventListener('click', () => switchModalTab(b.dataset.modalTab));
+      });
+
+      document.querySelectorAll('[data-city]').forEach(b => {
+        b.addEventListener('click', () => setCity(b.dataset.city));
+      });
+
+      document.getElementById('unitCBtn').addEventListener('click', () => {
+        currentUnit = 'C';
+        localStorage.setItem(LS.unit, 'C');
+        renderWeather();
+      });
+      document.getElementById('unitFBtn').addEventListener('click', () => {
+        currentUnit = 'F';
+        localStorage.setItem(LS.unit, 'F');
+        renderWeather();
+      });
+
+      document.getElementById('addTaskForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('newTaskInput');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        tasks.unshift({ id: 't_' + Date.now(), text: txt, done: false });
+        localStorage.setItem(LS.tasks, JSON.stringify(tasks));
+        inp.value = '';
+        renderTasks();
+      });
+
+      document.querySelectorAll('[data-inbox-filter]').forEach(b => {
+        b.addEventListener('click', () => {
+          currentInboxFilter = b.dataset.inboxFilter;
+          renderInbox();
+        });
+      });
+
+      document.getElementById('addInboxForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('newInboxInput');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inboxCustom.unshift({
+          id: 'c_' + Date.now(),
+          sender: 'Note',
+          subject: txt,
+          snippet: 'Added manually to Inbox Triage.',
+          time: 'Now',
+          category: 'Priority',
+          sample: false
+        });
+        localStorage.setItem(LS.inboxCustom, JSON.stringify(inboxCustom));
+        inp.value = '';
+        renderInbox();
+        showToast('Note added to Inbox');
+      });
+
+      document.querySelectorAll('[data-sport]').forEach(b => {
+        b.addEventListener('click', () => {
+          currentSport = b.dataset.sport;
+          renderSports();
+        });
+      });
+
+      document.getElementById('nextSnackBtn').addEventListener('click', () => {
+        snackIdx++;
+        renderSnack();
+      });
+
+      // File Upload
+      document.getElementById('jsonFileInput').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          document.getElementById('jsonPasteArea').value = String(r.result || '');
+          showToast(`Loaded ${file.name}`);
+        };
+        r.readAsText(file);
+      });
+
+      // Download sample brief.json
+      document.getElementById('downloadSampleBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(DEFAULT_BRIEF, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'brief.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded brief.json');
+      });
+
+      // Apply JSON
+      document.getElementById('applyJsonBtn').addEventListener('click', () => {
+        const err = document.getElementById('jsonErrorBox');
+        const raw = document.getElementById('jsonPasteArea').value.trim();
+        if (!raw) {
+          err.textContent = 'Paste JSON or upload a brief.json file first.';
+          err.classList.remove('hidden');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('Root JSON must be an object.');
+          }
+          localStorage.setItem(LS.customBrief, JSON.stringify(parsed));
+          brief = loadBrief();
+          err.classList.add('hidden');
+          renderAll();
+          closeSyncModal();
+          showToast('Live brief.json applied');
+        } catch (ex) {
+          err.textContent = `Invalid JSON: ${ex.message}`;
+          err.classList.remove('hidden');
+        }
+      });
+
+      // Reset default
+      document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+        localStorage.removeItem(LS.customBrief);
+        brief = loadBrief();
+        document.getElementById('jsonPasteArea').value = '';
+        document.getElementById('jsonErrorBox').classList.add('hidden');
+        renderAll();
+        showToast('Reset to Dec 26 Edition');
+      });
+
+      // Keyboard shortcuts: 1-3 (city), ArrowLeft/ArrowRight (sports), T (theme), C (modal), Esc
+      document.addEventListener('keydown', e => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        const typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+        if (e.key === 'Escape') { closeSyncModal(); return; }
+        if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+
+        const k = e.key.toLowerCase();
+        if (k === 't') toggleTheme();
+        else if (k === '1') setCity('niseko');
+        else if (k === '2') setCity('ann_arbor');
+        else if (k === '3') setCity('nyc');
+        else if (k === 'c') {
+          if (syncModal.classList.contains('open')) closeSyncModal();
+          else openSyncModal('json');
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          const i = SPORT_ORDER.indexOf(currentSport);
+          const next = e.key === 'ArrowRight'
+            ? (i + 1) % SPORT_ORDER.length
+            : (i - 1 + SPORT_ORDER.length) % SPORT_ORDER.length;
+          currentSport = SPORT_ORDER[next];
+          renderSports();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         INIT
+      ------------------------------------------------------------------- */
+      applyTheme(currentTheme);
+      initMainQuest();
+      setCity(currentCity);
+      renderAll();
+      setInterval(updateClock, 1000);
+    })();
+  </script>
+</body>
+</html>
