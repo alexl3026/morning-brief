@@ -1,0 +1,33 @@
+{
+  "updatedAt": "2026-12-26T09:40:59.612139+00:00",
+  "weather": {
+    "niseko": {
+      "tempF": 11,
+      "feelsLikeF": 3,
+      "windMph": 4,
+      "code": 71
+    },
+    "annArbor": {
+      "tempF": 32,
+      "feelsLikeF": 22,
+      "windMph": 11,
+      "code": 0
+    },
+    "nyc": {
+      "tempF": 32,
+      "feelsLikeF": 23,
+      "windMph": 10,
+      "code": 0
+    }
+  },
+  "sports": {
+    "nfl": "Updated automatically \u2014 add your ESPN/RSS parser here.",
+    "nba": "Updated automatically \u2014 add your ESPN/RSS parser here.",
+    "umich": "Updated automatically \u2014 add your ESPN/RSS parser here.",
+    "f1": "Updated automatically \u2014 add your F1/RSS parser here.",
+    "epl": "Updated automatically \u2014 add your EPL/RSS parser here."
+  },
+  "politics": "Add your neutral news RSS feed here.",
+  "marketing": "Add your marketing RSS feed here.",
+  "brainSnack": "Daily fact placeholder."
+}
