@@ -1648,32 +1648,47 @@
       const res = await fetch(url);
       const data = await res.json();
 
-      // Auto-populate Inbox card if it exists
-      const inboxList = document.querySelector("#inbox-list, [data-inbox]");
-      if (inboxList && Array.isArray(data.inbox) && data.inbox.length) {
-        inboxList.innerHTML = data.inbox
+      // 1. Populate Game Plan (#checklistItems) with live Google Tasks
+      const taskList = document.querySelector("#checklistItems");
+      if (taskList && Array.isArray(data.tasks) && data.tasks.length) {
+        taskList.innerHTML = data.tasks
           .map(
-            (m) => `
-            <div style="padding:8px 0;border-bottom:1px solid rgba(128,128,128,0.2);">
-              <div style="font-weight:600;">${m.subject || "(No subject)"}</div>
-              <div style="font-size:12px;opacity:0.75;">${m.from || "Unknown sender"}</div>
+            (t) => `
+            <div class="subcard px-2.5 py-2 flex items-center gap-2">
+              <input type="checkbox" class="cursor-pointer" />
+              <span class="text-xs flex-1">${t.title}</span>
+              ${t.list ? `<span class="font-mono-meta text-[9px] opacity-60">${t.list}</span>` : ""}
             </div>`
           )
           .join("");
       }
 
-      // Auto-populate Game Plan / Tasks card if it exists
-      const taskList = document.querySelector("#task-list, #game-plan-list, [data-tasks]");
-      if (taskList && Array.isArray(data.tasks) && data.tasks.length) {
-        taskList.innerHTML = data.tasks
-          .map(
-            (t) => `
-            <label style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(128,128,128,0.15);">
-              <input type="checkbox" />
-              <span>${t.title}</span>
-              ${t.list ? `<span style="margin-left:auto;font-size:11px;opacity:0.6;">${t.list}</span>` : ""}
-            </label>`
-          )
+      // 2. Populate Inbox Triage with live Gmail
+      const firstSubject = document.querySelector(".inbox-subject");
+      const inboxList = firstSubject
+        ? firstSubject.closest(".subcard")?.parentElement || firstSubject.closest("[id]")
+        : document.querySelector("#inboxItems, #inbox-list, #mailList");
+
+      if (inboxList && Array.isArray(data.inbox) && data.inbox.length) {
+        inboxList.innerHTML = data.inbox
+          .map((m) => {
+            const subject = m.subject || "(No subject)";
+            const from = m.from || "Unknown sender";
+            const time = m.date
+              ? new Date(m.date).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+              : "";
+            return `
+              <div class="subcard px-2.5 py-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--urgent);"></span>
+                    <span class="inbox-subject text-xs font-semibold truncate">${subject}</span>
+                  </div>
+                  <span class="font-mono-meta text-[9px] shrink-0" style="color: var(--ink-muted);">${time}</span>
+                </div>
+                <p class="text-[11px] truncate mt-0.5" style="color: var(--ink-secondary);">${from}</p>
+              </div>`;
+          })
           .join("");
       }
     } catch (err) {
@@ -1683,5 +1698,6 @@
 
   window.addEventListener("DOMContentLoaded", loadPersonalBridge);
 </script>
+
 </body>
 </html>
