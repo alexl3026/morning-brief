@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-28T21:17:21.148083+00:00",
+  "updatedAt": "2026-12-29T18:27:20.305385+00:00",
   "weather": {
     "niseko": {
-      "tempF": 8,
-      "feelsLikeF": 0,
-      "windMph": 1,
-      "code": 73
+      "tempF": 7,
+      "feelsLikeF": -1,
+      "windMph": 2,
+      "code": 85
     },
     "annArbor": {
       "tempF": 40,
-      "feelsLikeF": 32,
-      "windMph": 9,
-      "code": 0
+      "feelsLikeF": 30,
+      "windMph": 12,
+      "code": 3
     },
     "nyc": {
       "tempF": 43,
-      "feelsLikeF": 32,
-      "windMph": 21,
-      "code": 51
+      "feelsLikeF": 36,
+      "windMph": 10,
+      "code": 3
     }
   },
   "sports": {
